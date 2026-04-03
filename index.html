@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>MyShop - Home</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>🛒 MyShop</h1>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="cart.html">Cart</a>
+        <a href="about.html">About</a>
+    </nav>
+</header>
+
+<h2>Product Store</h2>
+
+<div class="products" id="products"></div>
+
+<script>
+let products = [
+    {
+        name: "Smartphone",
+        price: 15000,
+        image: "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=400"
+    },
+    {
+        name: "Laptop",
+        price: 55000,
+        image: "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=400"
+    },
+    {
+        name: "Smart Watch",
+        price: 4500,
+        image: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=400"
+    },
+    {
+        name: "Running Shoes",
+        price: 3000,
+        image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=400"
+    }
+];
+
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+function displayProducts() {
+    const container = document.getElementById("products");
+    container.innerHTML = "";
+    products.forEach((p, index) => {
+        container.innerHTML += `
+            <div class="product">
+                <img src="${p.image}" alt="${p.name}">
+                <h3>${p.name}</h3>
+                <p>₹${p.price}</p>
+                <button onclick="addToCart(${index})">Add to Cart</button>
+            </div>
+        `;
+    });
+}
+
+function addToCart(index) {
+    cart.push(products[index]);
+    localStorage.setItem("cart", JSON.stringify(cart));
+    alert(products[index].name + " added to cart!");
+}
+
+displayProducts();
+</script>
+
+</body>
+</html>
